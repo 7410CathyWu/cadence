@@ -6,6 +6,21 @@ A sentence moves when an editor adds a word. How does its translation stay attac
 
 [Open the film reader](https://cadence.storefromtara.com/?portfolio=en#cinema/la-la-land) · [Browse talks](https://cadence.storefromtara.com/?portfolio=en#talks)
 
+## Reader flow
+
+```mermaid
+flowchart TD
+  A[Film or talk] --> B[Reader view]
+  B --> C[Validate bilingual ranges]
+  C --> D[Find the matching passage]
+  D --> E[Translation drawer]
+  B --> F{Portfolio visit?}
+  F -->|Yes| G[In-memory preferences]
+  F -->|No| H[Browser preferences]
+```
+
+The reader supplies the text and paired ranges. The public modules handle matching, the translation drawer and local preferences. The catalogue and account services stay outside this repository.
+
 ## Follow a sentence
 
 1. [Bilingual alignment](src/bilingual.js) checks both quoted ranges against the current text. For a selection inside several ranges, the smallest enclosing match wins.
